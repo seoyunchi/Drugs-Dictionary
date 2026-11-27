@@ -535,7 +535,15 @@
     fitScale();
     setTimeout(fitScale, 260);
   }
-
+/* ---------- 闭卷 ---------- */
+function closeBook() {
+  if (!isOpen) return;
+  isOpen = false;
+  document.body.classList.add('state-closed');
+  document.body.classList.remove('state-open');
+  fitScale();
+  setTimeout(fitScale, 260);
+}
   /* ---------- 检索 ---------- */
   var INDEX = null;
   function buildIndex() {
@@ -645,9 +653,10 @@
   });
 
   $('#btn-home').addEventListener('click', function () { go('#/', 'back'); });
+  $('#btn-close').addEventListener('click', function () { closeBook(); });
   $('#btn-back').addEventListener('click', function () {
     var r = current;
-    if (!r || !r.cat) return;
+    if (!r || !r.cat)  { closeBook(); return; }
     if (r.comp) go('#/c/' + r.cat + '/d/' + r.drug, 'back');
     else if (r.drug) go('#/c/' + r.cat, 'back');
     else go('#/', 'back');
