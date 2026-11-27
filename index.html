@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>本草药典 · 可互动药典</title>
+<meta name="description" content="参照《本草纲目》体例构建的可互动药典：开卷动画、功效门类、药物目录、药物详情与成分分子结构。">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="state-closed">
+
+<!-- 纸纹滤镜（供全书复用） -->
+<svg class="svg-defs" aria-hidden="true">
+  <filter id="paper-grain">
+    <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" seed="7" result="n"/>
+    <feColorMatrix in="n" type="saturate" values="0"/>
+    <feComponentTransfer><feFuncA type="linear" slope="0.055"/></feComponentTransfer>
+    <feBlend in2="SourceGraphic" mode="multiply"/>
+  </filter>
+</svg>
+
+<header id="chrome">
+  <div class="chrome-title">
+    <span class="seal-mini">典</span>
+    <b>本草药典</b>
+    <i data-shell="interactive">Bencao Interactive Pharmacopoeia</i>
+  </div>
+  <nav class="chrome-trail" id="trail" aria-label="当前位置"></nav>
+  <div class="chrome-tools">
+    <button class="tool" id="btn-search" title="按药名 / 成分检索（/）">检 索</button>
+    <button class="tool" id="btn-back" title="返回上一级">上 一 级</button>
+    <button class="tool" id="btn-home" title="回到功能区">功 能 区</button>
+  </div>
+</header>
+
+<main id="stage">
+  <div class="desk"></div>
+
+  <div id="book-frame">
+    <div id="book">
+      <div id="textblock" aria-hidden="true"></div>
+      <div class="spine" id="spine"></div>
+
+      <!-- 左半叶 -->
+      <div class="leaf leaf-left" id="leafL">
+        <div class="face face-front">
+          <div class="surface" id="pageL"></div>
+        </div>
+        <div class="face face-back">
+          <div class="board board-back">
+            <div class="stitch"></div>
+            <p class="board-note">本 草 药 典 · 电 子 纂 修 本</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 右半叶（闭合时即封面） -->
+      <div class="leaf leaf-right" id="leafR">
+        <div class="face face-front">
+          <div class="surface" id="pageR"></div>
+        </div>
+        <div class="face face-back">
+          <div class="board board-front">
+            <div class="stitch"></div>
+            <div class="title-slip">
+              <span class="slip-text">本草药典</span>
+            </div>
+            <div class="board-sub">
+              <p>分门别目 · 以效归类</p>
+              <p class="slip-seal">互动新药典</p>
+            </div>
+            <div class="corner c1"></div><div class="corner c2"></div>
+            <div class="corner c3"></div><div class="corner c4"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 翻页用活动叶 -->
+      <div class="leaf turner" id="turner" aria-hidden="true">
+        <div class="face face-front"><div class="surface" id="turnF"></div></div>
+        <div class="face face-back"><div class="surface" id="turnB"></div></div>
+      </div>
+    </div>
+    <div id="book-shadow"></div>
+  </div>
+
+  <div id="veil">
+    <div class="veil-inner">
+      <p class="veil-kicker">仿《本草纲目》体例 · 以药之所治为纲</p>
+      <h1 class="veil-title">本 草 药 典</h1>
+      <p class="veil-desc">开卷先入<b>功能区</b>，按身体与心理所患选门；门内按药名次第为目；<br>目下详其性味、功能、主治；成分各系一小条，可开视其分子式与立体结构。</p>
+      <button id="btn-open" class="btn-open"><span></span>轻 触 开 卷</button>
+      <p class="veil-warn">所录文字为演示性纂辑，非校勘定本，更非医嘱；方药须咨询执业医师。<span class="veil-narrow">本典为双页书式版面，窄屏可双指缩放阅览，或移步宽屏。</span></p>
+    </div>
+  </div>
+
+  <!-- 检索面板 -->
+  <div id="search-panel" hidden>
+    <div class="search-box">
+      <input id="search-input" type="search" placeholder="药名 / 别名 / 拼音 / 成分，如「酸枣」「spinosin」「皂苷」" autocomplete="off">
+      <button id="search-close" class="search-close">关</button>
+    </div>
+    <ul id="search-results"></ul>
+  </div>
+
+  <div id="toast"></div>
+
+  <div class="leafnav">
+    <button id="nav-prev" title="上一页（←）">‹</button>
+    <span id="nav-leaf" class="leafnav-label">开 卷</span>
+    <button id="nav-next" title="下一页（→）">›</button>
+  </div>
+</main>
+
+<footer id="colophon">
+  <span>凡例：门类以药之功效方向为准 · 目次以药名拼音为序 · 成分各附分子结构与立体模型</span>
+  <span class="colophon-right">体例参照明·《本草纲目》 · 前端演示纂修本 v0.1</span>
+</footer>
+
+<script src="js/mol3d.js"></script>
+<script src="js/comps.js"></script>
+<script src="js/data.js"></script>
+<script src="js/figs.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
