@@ -8,13 +8,13 @@
   var COMPS = {
     /* —— 安神定志门 —— */
     spinosin: {
-      name: '斯皮诺素', en: 'Spinosin', formula: 'C28H32O15', mol: null, kind: '黄酮碳苷',
+      name: '斯皮诺素', en: 'Spinosin', formula: 'C28H32O15', mol: 'spinosin', kind: '黄酮碳苷',
       role: '酸枣仁中含量最高的黄酮类成分之一，文献报道其具镇静、催眠与抗焦虑样作用。',
       note: '为芹菜素（apigenin）的碳苷衍生物：糖基直接以碳-碳键连于黄酮母核，故不易水解。其分子量约 608，亲水性强，是酸枣仁「宁心安神」现代药理研究的主要指标成分。',
       key: true
     },
     jujubosideA: {
-      name: '酸枣仁皂苷 A', en: 'Jujuboside A', formula: 'C58H94O26', mol: null, kind: '三萜皂苷',
+      name: '酸枣仁皂苷 A', en: 'Jujuboside A', formula: 'C58H94O26', mol: 'jujubosideA', kind: '三萜皂苷',
       role: '酸枣仁的特征性皂苷，文献报道可延长睡眠时间、减少自发活动。',
       note: '由酸枣仁皂苷元与多分子糖缩合而成，分子量大（约 1207），极性高。皂苷类多具表面活性，能影响细胞膜通透性，其「养心安神」之效或与此相关。',
       key: true
@@ -38,13 +38,13 @@
       key: false
     },
     tcmAcid: {
-      name: '3,4,5-三甲氧基肉桂酸', en: '3,4,5-Trimethoxycinnamic acid', formula: 'C12H14O4', mol: null, kind: '酚酸类',
+      name: '3,4,5-三甲氧基肉桂酸', en: '3,4,5-Trimethoxycinnamic acid', formula: 'C12H14O5', mol: 'trimethoxycinnamate', kind: '酚酸类',
       role: '远志中报道的酚酸类成分，与镇静、改善脑功能相关的研究较多。',
       note: '为肉桂酸的三个甲氧基取代物，脂溶性较阿魏酸为高，易透过血脑屏障。其结构所示「多甲氧基」特征，是远志气味辛香而能「开窍」的物质注脚之一。',
       key: false
     },
     sucrose: {
-      name: '蔗糖', en: 'Sucrose', formula: 'C12H22O11', mol: null, kind: '双糖',
+      name: '蔗糖', en: 'Sucrose', formula: 'C12H22O11', mol: 'sucrose', kind: '双糖',
       role: '远志中糖类成分之一，亦为多数皂苷的糖基来源。',
       note: '由一分子葡萄糖与一分子果糖以 α-1,2-糖苷键相连。远志根中寡糖与蔗糖酯类含量不低，古人称其「补不足」，或与糖类之滋养有关。',
       key: false
@@ -76,7 +76,7 @@
       key: true
     },
     abietic: {
-      name: '松香酸', en: 'Abietic acid', formula: 'C20H30O2', mol: null, kind: '二萜树脂酸',
+      name: '松香酸', en: 'Abietic acid', formula: 'C20H30O2', mol: 'abietate', kind: '二萜树脂酸',
       role: '松柏树脂的特征成分，提示琥珀的植物来源。',
       note: '为松脂中树脂酸的主要成分。琥珀由远古松柏类树脂埋藏聚合而成，故常能检出松香酸类骨架；其含量随产地与年代而差异甚大，是鉴别真伪的线索之一。',
       key: false
@@ -119,19 +119,19 @@
       key: true
     },
     ganodericA: {
-      name: '灵芝酸 A', en: 'Ganoderic acid A', formula: 'C32H42O8', mol: null, kind: '羊毛甾烷型三萜',
+      name: '灵芝酸 A', en: 'Ganoderic acid A', formula: 'C30H44O7', mol: 'ganoderateA', kind: '羊毛甾烷型三萜',
       role: '灵芝苦味与保肝、抗炎活性的代表性三萜。',
       note: '灵芝「味苦」即源于此类三萜。其骨架含四个环与多个羟基、羧基，脂溶性高，是灵芝孢子油中的主要成分之一。',
       key: false
     },
     ergosterol: {
-      name: '麦角甾醇', en: 'Ergosterol', formula: 'C28H44O', mol: null, kind: '植物甾醇',
+      name: '麦角甾醇', en: 'Ergosterol', formula: 'C28H44O', mol: 'ergosterol', kind: '植物甾醇',
       role: '真菌细胞膜的组成成分；经紫外线照射可转化为维生素 D₂。',
       note: '结构上较胆固醇多两个双键与一个甲基。灵芝经日晒后维生素 D₂ 含量可升高，古代「晒芝」之法，今可由此得解。',
       key: false
     },
     adenosine: {
-      name: '腺苷', en: 'Adenosine', formula: 'C10H13N5O4', mol: null, kind: '核苷',
+      name: '腺苷', en: 'Adenosine', formula: 'C10H13N5O4', mol: 'adenosine', kind: '核苷',
       role: '参与能量代谢与睡眠调节的核苷类物质，具扩张血管、抑制中枢兴奋之性。',
       note: '由腺嘌呤与核糖以 β-N9-糖苷键相连。咖啡因提神，机理正在于阻断腺苷受体；灵芝含之而安神，恰成对照。其分子小、水溶性好，煎煮不易破坏。',
       key: true
@@ -161,13 +161,13 @@
       key: false
     },
     vitE: {
-      name: '维生素 E（生育酚）', en: 'Tocopherol', formula: 'C29H50O2', mol: null, kind: '脂溶性维生素',
+      name: '维生素 E（生育酚）', en: 'Tocopherol', formula: 'C29H50O2', mol: 'tocopherol', kind: '脂溶性维生素',
       role: '油脂中的天然抗氧化成分，护其油质不腐。',
       note: '为苯并二氢吡喃醇衍生物，含长植基侧链。柏子仁、酸枣仁等富含油脂的种子，多同时含之，形成天然的「油—抗氧化剂」配伍。',
       key: false
     },
     phytosterol: {
-      name: 'β-谷甾醇', en: 'β-Sitosterol', formula: 'C29H50O', mol: null, kind: '植物甾醇',
+      name: 'β-谷甾醇', en: 'β-Sitosterol', formula: 'C29H50O', mol: 'sitosterol', kind: '植物甾醇',
       role: '种仁油中常见的不皂化物，与降脂、抗炎研究相关。',
       note: '与胆固醇结构极近，仅侧链多一乙基。植物甾醇在肠道竞争性抑制胆固醇吸收，今已成为功能性食品的重要成分。',
       key: false
